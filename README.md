@@ -9,14 +9,21 @@ library bundled with them, as the LGPL requires. SyncShare's own code is not ope
 
 ## Downloads
 
-Go to [Releases](../../releases) and download:
+Press the green **Code** button, then **Download ZIP**, to get everything at once. Or open a folder below and
+download single files.
 
-| File | What it contains |
+| Folder | What it contains |
 | --- | --- |
-| `SyncShare-windows-open-source.zip` | Windows x64: FFmpeg 9.1 and mpv 0.42.0 source, the source packages of every MSYS2 library bundled with them, the build scripts, licence texts and `BUILD-INFO.txt` (exact versions and build settings) |
-| `SyncShare-android-open-source.zip` | Android (arm64-v8a, x86_64): source of FFmpeg, mpv and their dependencies, the libmpv-android build scripts with our patch, licence texts and `BUILD-INFO.txt` |
+| [`windows/`](windows) | Windows x64: FFmpeg 9.1 and mpv 0.42.0 source, the source packages of every MSYS2 library bundled with them, the build scripts (`sources/build-libmpv.sh`, `sources/bundle-libmpv.sh`), licence texts and [`BUILD-INFO.txt`](windows/BUILD-INFO.txt) (exact versions and build settings) |
+| [`android/`](android) | Android (arm64-v8a, x86_64): source of FFmpeg, mpv and their dependencies, the libmpv-android build scripts with our patch, licence texts and [`BUILD-INFO.txt`](android/BUILD-INFO.txt) |
 
-Each release is named after the SyncShare version(s) it applies to. Older releases stay available.
+These match SyncShare **0.1.21** and earlier 0.1.x versions (libraries built on 6 December 2026). When a new
+SyncShare version uses different library builds, they will be added here and these will stay available.
+
+GitHub limits single files to 100 MB, so the GCC source package is split in two. Join the parts with
+`copy /b mingw-w64-gcc-16.2.0-7.src.tar.zst.part0 + mingw-w64-gcc-16.2.0-7.src.tar.zst.part1 mingw-w64-gcc-16.2.0-7.src.tar.zst`
+on Windows, or `cat mingw-w64-gcc-16.2.0-7.src.tar.zst.part* > mingw-w64-gcc-16.2.0-7.src.tar.zst` elsewhere.
+The `.sha256` file next to them checks the result.
 
 ## Replacing the libraries
 
