@@ -1,0 +1,27 @@
+SyncStream libmpv for Android (LGPL build)
+Built: 2026-12-20T23:58Z
+
+Build scripts: https://github.com/jarnedemeulemeester/libmpv-android/tree/v1.1.0/buildscripts
+Changes (sources/libmpv-android-lgpl.patch): FFmpeg without --enable-gpl; mpv with -Dgpl=false.
+ABIs: arm64-v8a x86_64   NDK: 30.0.16248370
+
+Versions:
+  platform=android-37.0
+  sdk=16111833_latest
+  ndk=30.0.16248370
+  sdk_build_tools=37.0.0
+  cmake=4.1.2
+  lua=5.2.4
+  libunibreak=8_0
+  libass=0.17.5
+  harfbuzz=15.1.0
+  fribidi=1.0.18
+  freetype=2-15-0
+  libxml2=2.15.4
+  fontconfig=2.18.3
+  mbedtls=3.6.7
+  libplacebo=7.387.0
+  dav1d=1.5.4
+  ffmpeg=9.0.2
+  curl=8.23.0
+  mpv=0.42.0

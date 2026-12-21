@@ -1,0 +1,37 @@
+diff --git a/buildscripts/scripts/ffmpeg.sh b/buildscripts/scripts/ffmpeg.sh
+index acf4a81..66e9dfc 100755
+--- a/buildscripts/scripts/ffmpeg.sh
++++ b/buildscripts/scripts/ffmpeg.sh
+@@ -28,7 +28,7 @@ cpuflags=
+ 	--arch=${ndk_triple%%-*} --cpu=$cpu --pkg-config=pkg-config --nm=llvm-nm \
+ 	--extra-cflags="-I$prefix_dir/include $cpuflags" --extra-ldflags="-L$prefix_dir/lib" \
+ 	--enable-{jni,mediacodec,mbedtls,libdav1d,libxml2} --disable-vulkan \
+-	--disable-static --enable-shared --enable-{gpl,version3} \
++	--disable-static --enable-shared --enable-version3 \
+ 	--disable-{stripping,doc,programs} \
+ 	--disable-{muxers,encoders,devices,filters} \
+ 	--disable-v4l2-m2m
+diff --git a/buildscripts/scripts/mbedtls.sh b/buildscripts/scripts/mbedtls.sh
+index 53d7dbe..80e7cdc 100755
+--- a/buildscripts/scripts/mbedtls.sh
++++ b/buildscripts/scripts/mbedtls.sh
+@@ -18,5 +18,5 @@ $0 clean # separate building not supported, always clean
+ # kernels older than 5.6 and can stall TLS handshakes for minutes
+ ./scripts/config.py set MBEDTLS_PLATFORM_DEV_RANDOM '"/dev/urandom"'
+ 
+-make -j$cores no_test
++make -j$cores no_test CFLAGS="-O2 -fPIC"
+ make DESTDIR="$prefix_dir" install
+diff --git a/buildscripts/scripts/mpv.sh b/buildscripts/scripts/mpv.sh
+index 5663fd3..0aab38e 100755
+--- a/buildscripts/scripts/mpv.sh
++++ b/buildscripts/scripts/mpv.sh
+@@ -19,7 +19,7 @@ unset CC CXX # meson wants these unset
+ meson setup $build --cross-file "$prefix_dir"/crossfile.txt \
+ 	--default-library shared \
+ 	-Diconv=disabled -D{lua,libcurl}=enabled \
+-	-Dlibmpv=true -Dcplayer=false \
++	-Dlibmpv=true -Dgpl=false -Dcplayer=false \
+ 	-Dmanpage-build=disabled
+ 
+ ninja -C $build -j$cores
