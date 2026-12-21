@@ -1,22 +1,22 @@
-# SyncShare open-source components
+# SyncStream open-source components
 
-SyncShare (SyncShare Host and SyncShare Viewer for Windows, and SyncShare for Android) plays video with
+SyncStream (SyncStream Host and SyncStream Viewer for Windows, and SyncStream for Android) plays video with
 **libmpv** (mpv) and **FFmpeg**. Both are licensed under the GNU Lesser General Public License (LGPL), and
-SyncShare uses its own LGPL builds of them, without any GPL parts.
+SyncStream uses its own LGPL builds of them, without any GPL parts.
 
 This page provides the complete corresponding source code of those libraries, and of every other open-source
-library bundled with them, as the LGPL requires. SyncShare's own code is not open source and is not here.
+library bundled with them, as the LGPL requires. SyncStream's own code is not open source and is not here.
 
 ## Downloads
 
-Each folder holds one set of library builds. To see which set your copy of SyncShare uses, open
+Each folder holds one set of library builds. To see which set your copy of SyncStream uses, open
 `licenses/libmpv-BUILD-INFO.txt` next to `SyncStream.exe` (Windows) and compare its `Built:` date, or check the
 About screen.
 
 | Folder | Library builds | Used by |
 | --- | --- | --- |
-| [`libs-2026-12-20/`](libs-2026-12-20) | Windows: FFmpeg 9.1 (with a one-line build fix, `sources/ffmpeg-9.1-changes.patch`), mpv 0.42.0. Android: FFmpeg 9.0.2, mpv 0.42.0, Mbed TLS 3.6.7 (built with `-fPIC`) | SyncShare builds from 20 December 2026 on |
-| [`libs-2026-12-06/`](libs-2026-12-06) | Windows: FFmpeg 9.1, mpv 0.42.0. Android: FFmpeg 9.0.2, mpv 0.42.0 | SyncShare 0.1.21 and earlier |
+| [`libs-2026-12-20/`](libs-2026-12-20) | Windows: FFmpeg 9.1 (with a one-line build fix, `sources/ffmpeg-9.1-changes.patch`), mpv 0.42.0. Android: FFmpeg 9.0.2, mpv 0.42.0, Mbed TLS 3.6.7 (built with `-fPIC`) | SyncStream builds from 20 December 2026 on |
+| [`libs-2026-12-06/`](libs-2026-12-06) | Windows: FFmpeg 9.1, mpv 0.42.0. Android: FFmpeg 9.0.2, mpv 0.42.0 | SyncStream 0.1.21 and earlier |
 
 In each folder:
 
@@ -36,11 +36,11 @@ The `.sha256` file next to them checks the result.
 
 ## Replacing the libraries
 
-You may replace these libraries in SyncShare with your own builds:
+You may replace these libraries in SyncStream with your own builds:
 
 - **Windows (zip):** the DLLs (`libmpv-2.dll`, `avcodec-*.dll` and so on) sit next to `SyncStream.exe`.
 - **Windows (Microsoft Store):** put your `libmpv-2.dll` and its DLLs in `%LOCALAPPDATA%\SyncStream\libmpv`.
-  SyncShare loads them from there instead of its own. The About screen shows which copy is in use.
+  SyncStream loads them from there instead of its own. The About screen shows which copy is in use.
 - **Android:** the libraries are the `.so` files inside the APK.
 
 ## Licences
